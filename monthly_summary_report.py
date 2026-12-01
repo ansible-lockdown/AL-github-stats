@@ -473,8 +473,12 @@ def main() -> None:
             print(f"Skipping {path.name}: unrecognised month name in filename", file=sys.stderr)
             continue
         year, month_num, display = parsed
-        with open(path) as f:
-            data = json.load(f)
+        try:
+            with open(path) as f:
+                data = json.load(f)
+        except json.JSONDecodeError as exc:
+            print(f"Skipping {path.name}: invalid or empty JSON ({exc})", file=sys.stderr)
+            continue
         if isinstance(data, dict):
             repos = data.get("repos", [])
         elif isinstance(data, list):
