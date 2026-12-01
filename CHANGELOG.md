@@ -12,6 +12,7 @@
   - Ansible Lockdown logo and favicon in the header
   - Supports full month names (`january`), 3-letter abbreviations (`jan`) and `sept` in filenames
   - Prints a warning to stderr when a `*_stats.json` file is skipped because its month name is not recognised
+  - Skips empty or malformed `*_stats.json` files with a warning to stderr instead of crashing (e.g. a 0-byte file left behind by a failed fetch redirect)
 
 ### Changes to `github_monthly_org_stats.py`
 
